@@ -31,7 +31,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     go build -v -o power-manager ./cmd/powermanager
 
 # https://github.com/nebius/ml-containers/pull/129
-FROM cr.nebius.cloud/ml-containers/slurm:${SLURM_VERSION}-20261120080011 AS controller_slurmctld
+FROM cr.nebius.cloud/ml-containers/slurm:${SLURM_VERSION}-ubuntu24.04-20261202134529 AS controller_slurmctld
 
 COPY ansible/sssd.yml /opt/ansible/sssd.yml
 COPY ansible/roles/sssd /opt/ansible/roles/sssd
