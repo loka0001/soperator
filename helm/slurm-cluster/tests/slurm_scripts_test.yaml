@@ -24,7 +24,13 @@ tests:
           pattern: '"name": "drop_posix_shmem"'
       - matchRegex:
           path: data["checks.json"]
-          pattern: '"skip_for_partial_cpu_jobs": true'
+          pattern: '"name": "drop_posix_shmem"[^}]*"skip_for_partial_cpu_jobs": true'
+
+  - it: should drop the worker page cache only after whole-node jobs by default
+    asserts:
+      - matchRegex:
+          path: data["checks.json"]
+          pattern: '"name": "drop_page_cache"[^}]*"skip_for_partial_cpu_jobs": true,\s*"skip_for_partial_gpu_jobs": true'
 
   - it: should allow disabling worker POSIX shared memory cleanup
     set:

@@ -900,6 +900,9 @@ slurmScripts:
       enabled: true
       customContent: null
       customConfig: null
+    # Drops the worker-wide page cache after jobs that take all GPUs of the worker, or all its CPUs for a job
+    # without GPUs, so that the next job gets free memory fast. Smaller jobs are skipped: the drop would take
+    # the cache away from the jobs that share the worker with them.
     drop_page_cache.sh:
       enabled: true
       customContent: null
